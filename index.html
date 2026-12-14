@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khối ngành Tâm lý & Sư phạm – Đại học Đông Á</title>
+<meta name="description" content="Khối ngành Tâm lý & Sư phạm tại ĐH Đông Á phát triển kỹ năng tâm lý và phương pháp giảng dạy.">
+<style>
+/* ===== MÀU SẮC & CỠ CHỮ: sửa tại đây ===== */
+:root{
+  --primary:#00A556;      /* màu chủ đạo (xanh) */
+  --primary-dark:#008A4C;
+  --accent:#f5821f;       /* màu nhấn (cam) – nút đăng ký */
+  --bg:#f5f8fc;
+  --card:#ffffff;
+  --text:#000000;
+  --muted:#000000;
+  --line:#dbe4ef;
+  --radius:14px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1621;--card:#16212f;--text:#e8eef6;--muted:#9fb0c4;--line:#27364a;--primary:#5b9bf0;--primary-dark:#8fbbf7}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:130px}
+body{margin:0;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text)}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+/* Cánh hoa trang trí, nằm trên nội dung nhưng không cản thao tác */
+#sakura-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9;pointer-events:none;opacity:.72}
+header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{display:flex;align-items:center;min-width:0;font-weight:700;color:var(--primary)}
+.brand img{display:block;width:auto;height:42px;max-width:240px;object-fit:contain}
+.hero-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.hero-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--primary-dark) 92%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 60%,transparent) 50%,color-mix(in srgb,var(--primary-dark) 10%,transparent) 100%)}
+.hero-banner[src=""]{display:none}
+.hero-banner[src=""]+.hero-overlay{display:none}
+.major-image{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:var(--radius);margin:0 0 24px}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:80px 0 110px;min-height:380px}
+.hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 16px}
+.hero p{max-width:640px;font-size:18px;opacity:.92;margin:0 0 24px; text-align:justify;}
+.intro{padding:56px 0 8px}
+.lead-form-section{padding:0 0 8px;margin-top:-56px;position:relative;z-index:2}
+.lead-form{display:grid;grid-template-columns:1.2fr 1.1fr .9fr 1.3fr 1.7fr auto;gap:10px;align-items:start;background:#fff;padding:12px;border-radius:14px;box-shadow:0 8px 22px rgba(20,40,60,.1)}
+.lead-form input,.lead-form select{width:100%;height:50px;padding:0 10px;font-size:15px;border:1px solid var(--line);border-radius:10px;font:inherit;color:#315b4c;background:#fff;min-width:0}
+.lead-form select{cursor:pointer; margin-right:10px;}
+.lead-form .btn{height:50px;border-radius:10px;white-space:nowrap}
+.lead-form-status{grid-column:1/-1;margin:0;font-size:14px;color:var(--primary-dark)}
+.lead-form-status:empty{display:none}
+.lead-form-status.ok{color:#0a7d3e;font-weight:600}
+.lead-form-status.err{color:#c0392b;font-weight:600}
+.lead-form .btn:disabled{opacity:.6;cursor:wait}
+.hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
+@media(max-width:1000px){.lead-form{grid-template-columns:repeat(3,minmax(0,1fr))}.lead-form .btn{grid-column:span 1}}
+@media(max-width:600px){.lead-form{grid-template-columns:1fr 1fr}.lead-form input[type="email"],.lead-form select,.lead-form .btn,.lead-form-status{grid-column:1/-1}}
+.intro h2{font-size:26px;margin:0 0 8px;color:var(--primary)}
+.intro p{color:var(--muted);max-width:1080px; text-align:justify;}
+.chips{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.chips a{display:block;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+.chips a:hover{border-color:var(--accent);color:var(--accent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:8px 0 24px}
+.pair div{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;color:var(--muted);text-align:justify;}
+.major{padding:44px 0;border-top:1px solid var(--line)}
+.major>.wrap>h2{font-size:clamp(24px,3.5vw,32px);margin:0 0 24px;color:var(--primary);text-transform:uppercase;letter-spacing:.01em}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:32px;align-items:start}
+.main h3{font-size:15px;margin:24px 0 6px;color: black;text-transform:uppercase;letter-spacing:.03em}
+.main h3:first-child{margin-top:0}
+.main p{margin:0 0 12px; text-align:justify;}
+.main ul{margin:0 0 12px;padding-left:20px}
+.main li{margin-bottom:6px; text-align:justify;}
+aside.side{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:20px;position:sticky;top:130px}
+aside h4{margin:0 0 8px;font-size:14px;color:var(--primary)}
+.combo{font-size:14px;color:var(--muted);margin:0 0 18px;word-spacing:2px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:16px}
+td{padding:6px 0;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:700;color:var(--primary);white-space:nowrap;padding-left:10px}
+aside .btn{display:block;text-align:center;margin-top:6px}
+.site-footer{--f1:#04552f;--f2:#008A4C;position:relative;margin-top:80px;padding:1px 0 22px;color:#d9efe3;font-size:14px;background:radial-gradient(600px 300px at 90% 0,rgba(255,255,255,.08),transparent 70%),radial-gradient(500px 300px at 0 100%,rgba(245,130,31,.14),transparent 70%),linear-gradient(160deg,var(--f1),var(--f2))}
+.site-footer a{color:inherit;text-decoration:none}
+.site-footer p{margin:0 0 10px;text-align:left}
+.footer-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:-48px 0 24px;padding:24px 28px;border-radius:18px;background:linear-gradient(120deg,var(--accent),#ff9a45);color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.footer-cta h5{margin:0 0 4px;font-size:20px;color:#fff}
+.footer-cta p{margin:0;opacity:.95}
+.call-btn{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--accent)!important;font-size:18px;animation:ring 2.4s infinite}
+.call-btn svg{width:20px;height:20px}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}70%,100%{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.footer-main{display:grid;grid-template-columns:3fr 3fr 1fr;gap:24px;padding:8px 0 34px}
+.logo-link{display:inline-flex;align-items:center;gap:12px;margin-bottom:14px;font-weight:700;font-size:20px;color:#fff}
+.logo-link img{display:block;height:56px;width:auto;max-width:200px}
+.logo-link img[src=""]{display:none}
+.logo-link:has(img:not([src=""])){background:#fff;padding:8px 14px;border-radius:12px}
+.logo-link:has(img:not([src=""])) .logo-text{display:none}
+.site-footer h5{margin:0 0 12px;font-size:15px;color:#fff;letter-spacing:.02em}
+.social{display:flex;gap:10px;margin-top:16px}
+.social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);transition:transform .25s,background .25s}
+.social a:hover{background:var(--accent);transform:translateY(-4px) rotate(-6deg)}
+.social svg{width:20px;height:20px;fill:#fff}
+.info{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.info svg{flex:none;width:20px;height:20px;margin-top:2px;fill:none;stroke:#ffb878;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.info p{margin:0}
+.info a{white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .3s,color .3s}
+.info a:hover{background-size:100% 1px;color:#fff}
+.campus{padding:16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--accent);transition:transform .25s,background .25s}
+.campus:hover{transform:translateY(-4px);background:rgba(255,255,255,.12)}
+.campus h5{margin-bottom:8px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);font-size:13px;opacity:.9}
+.to-top{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.12);transition:background .25s}
+.to-top:hover{background:var(--accent)}
+.to-top svg{width:14px;height:14px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+@media(max-width:1000px){.footer-main{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.footer-main{grid-template-columns:1fr}.footer-cta{padding:20px}}
+.mobile-label{display:none}
+@media (prefers-reduced-motion:reduce){.reveal{transition:none!important}.call-btn{animation:none}.social a:hover,.campus:hover{transform:none}}
+.fixed-cta{display:none}
+@media (max-width:860px){
+  header.top .wrap{height:auto;min-height:60px;padding-top:8px;padding-bottom:8px;align-items:center}
+  .brand{font-size:15px;line-height:1.25;max-width:48%}
+  .brand img{height:36px;max-width:min(42vw,160px)}
+  header.top .btn{max-width:50%;padding:9px 13px;font-size:14px;line-height:1.25;text-align:center;white-space:normal}
+  .desktop-label{display:none}
+  .mobile-label{display:inline}
+  .cols{grid-template-columns:1fr}
+  aside.side{position:static}
+  .pair{grid-template-columns:1fr}
+  .hero{padding:48px 0 92px}
+  .hero-overlay{background:color-mix(in srgb,var(--primary-dark) 82%,transparent)}
+  .fixed-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+  body{padding-bottom:70px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+<header class="top"><div class="wrap">
+  <span class="brand"><img src="img-kdql/logo-uda-2026.png" alt=""></span>
+  <a class="btn" href="https://ts.uda.edu.vn/dk"><span class="desktop-label">Đăng ký xét tuyển ngay</span><span class="mobile-label">Đăng ký ngay</span></a>
+</div></header>
+<section class="hero">
+  <!-- BANNER: dán đường dẫn ảnh vào src (khuyến nghị ~1920×600px). Để trống thì hiện nền gradient xanh. -->
+  <img class="hero-banner" src="img-ngon-ngu/knn-ngon-ngu-nhat (2).jpg" alt="Banner khối ngành Ngôn ngữ">
+  <div class="hero-overlay"></div>
+<div class="wrap">
+  <h1>Khối ngành Ngôn ngữ</h1>
+  <!-- <p>Khối ngành ngôn ngữ tại ĐH Đông Á đào tạo nhân lực quản trị hiện đại, sáng tạo và giàu năng lực số, đáp ứng nhu cầu của doanh nghiệp trong bối cảnh kinh tế toàn cầu.</p> -->
+  <a class="btn" href="https://ts.uda.edu.vn/dk">Đăng ký xét tuyển ngay</a>
+</div></section>
+
+
+<section class="lead-form-section"><div class="wrap">
+  <form class="lead-form" id="lead-form">
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <input type="hidden" name="tab" value="KHOI-NGON-NGU">
+    <input name="fullName" autocomplete="name" placeholder="Họ và Tên" aria-label="Họ và tên" required>
+    <input name="cccd" inputmode="numeric" autocomplete="off" placeholder="CCCD" aria-label="CCCD" pattern="[0-9]{9,12}" title="CCCD gồm 9 hoặc 12 chữ số" required>
+    <input name="phone" type="tel" autocomplete="tel" placeholder="Số điện thoại" aria-label="Số điện thoại" pattern="[0-9+ .\(\)\-]{9,16}" required>
+    <input name="email" type="email" autocomplete="email" placeholder="Email" aria-label="Email" required>
+    <select name="major" aria-label="Ngành quan tâm" required>
+      <option value="">Chọn ngành quan tâm</option>
+    </select>
+    <button class="btn" type="submit">ĐĂNG KÝ NHẬN TƯ VẤN</button>
+    <p class="lead-form-status" id="lead-form-status" role="status" aria-live="polite"></p>
+  </form>
+</div></section>
+
+<section class="intro"><div class="wrap">
+  <h2>NGÀNH ĐÀO TẠO</h2>
+  <p>Chương trình học theo định hướng ứng dụng – thực tiễn, SV tham gia dự án, workshop và thực hành trong môi trường doanh nghiệp thực tế ngay từ năm nhất.</p>
+  <ul class="chips" id="chips"></ul>
+  <div class="pair">
+    <div>Với sứ mệnh cung cấp cơ hội học tập và theo đuổi đam mê, khối ngành này tập trung đào tạo những nhân sự chuyên môn cao, tận tâm, và có phẩm chất tốt trong các lĩnh vực giáo dục, văn hóa và tâm lý.</div>
+    <div>Đặc biệt, SV của khối được hỗ trợ phát triển toàn diện nhờ sự đồng hành của Viện Nghiên cứu & Đào tạo Kỹ năng mềm Young Lion, nơi trang bị cho các bạn kỹ năng mềm và kỹ năng sống quan trọng để thành công trong nghề nghiệp.</div>
+  </div>
+</div></section>
+
+<main id="majors"></main>
+
+<footer class="site-footer" id="footer"><div class="wrap">
+
+  <div class="footer-cta reveal">
+    <div>
+      <h5>Tổ tư vấn tuyển sinh Đại học Đông Á sẽ liên hệ với bạn trong thời gian sớm nhất!</h5>
+    </div>
+    <a class="btn call-btn" href="tel:02363519929"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg> 0236 351 9929</a>
+  </div>
+
+  <div class="footer-main">
+
+    <div class="campus reveal" style="--d:.12s">
+      <h5>Đại học Đông Á Đà Nẵng</h5>
+      <div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p>33 Xô Viết Nghệ Tĩnh, phường Hoà Cường, TP. Đà Nẵng</p></div>
+      <div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><p>Hotline: <a href="tel:02363519929">0236 351 9929</a> - <a href="tel:0768588885">0768 588 885</a></div>
+      <div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><p>Email: <a href="mailto:phongtuyensinh@donga.edu.vn">phongtuyensinh@donga.edu.vn</a></p></div>
+    </div>
+
+    <div class="campus reveal" style="--d:.19s">
+      <h5>Đại học Đông Á Phân hiệu Đắk Lắk</h5>
+      <div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><p>40 Phạm Hùng, phường Tân An, tỉnh Đắk Lắk</p></div>
+      <div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><p>Hotline: <a href="tel:02623518989">0262 351 8989</a> - <a href="tel:0762762888">0762 762 888</a></p></div>
+      <div class="info"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><p>Email: <a href="mailto:tuyensinhdaklak@donga.edu.vn">tuyensinhdaklak@donga.edu.vn</a></p></div>
+    </div>
+
+    <div class="reveal" style="--d:.05s">
+      <!-- LOGO: dán đường dẫn logo vào src (nên dùng PNG/SVG nền trong suốt). Để trống thì hiện tên trường. -->
+      <a class="logo-link" href="#top"><img src="" alt="Logo Đại học Đông Á"><span class="logo-text">Đại học Đông Á</span></a>
+      <div class="social">
+        <a href="https://www.facebook.com/dongatuyensinh" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.44 18.63.07 12 .07S0 5.44 0 12.07c0 5.99 4.39 10.95 10.13 11.85v-8.39H7.08v-3.47h3.05V9.43c0-3.01 1.79-4.67 4.53-4.67 1.31 0 2.69.23 2.69.23v2.95h-1.52c-1.49 0-1.96.93-1.96 1.87v2.25h3.33l-.53 3.47h-2.8v8.39C19.61 23.02 24 18.06 24 12.07z"/></svg></a>
+        <a href="https://www.tiktok.com/@truongdaihocdonga" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.53.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a href="https://www.youtube.com/@Daihocdongashort" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19C0 8.07 0 12 0 12s0 3.93.5 5.81a3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14C24 15.93 24 12 24 12s0-3.93-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+        <a href="https://m.me/325168920994928" aria-label="Messenger" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.24 0 0 4.95 0 11.64c0 3.5 1.43 6.52 3.77 8.61.2.17.32.42.32.68l.07 2.14a.96.96 0 0 0 1.35.85l2.38-1.05c.2-.09.42-.11.64-.05 1.1.3 2.25.46 3.47.46 6.76 0 12-4.95 12-11.64S18.76 0 12 0zm7.01 8.96-3.52 5.59a1.8 1.8 0 0 1-2.6.48l-2.8-2.1a.72.72 0 0 0-.87 0l-3.78 2.87c-.5.38-1.16-.22-.83-.76l3.52-5.59a1.8 1.8 0 0 1 2.6-.48l2.8 2.1a.72.72 0 0 0 .87 0l3.78-2.87c.5-.38 1.16.22.83.76z"/></svg></a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom reveal">
+    <span>Copyright © 2027 - ĐẠI HỌC ĐÔNG Á</span>
+    <a class="to-top" href="#top">Về đầu trang <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+  </div>
+
+</div></footer>
+<a class="btn fixed-cta" href="https://ts.uda.edu.vn/dk">Xét tuyển ngay</a>
+
+<script>
+/* ===== NỘI DUNG: sửa trực tiếp trong các chuỗi bên dưới =====
+   Mỗi ngành: name (tên), blocks (các mục: [tiêu đề, nội dung]), combo (tổ hợp XT),
+   dn (mã xét tuyển Đà Nẵng), dl (mã Đắk Lắk), cta (chữ trên nút).
+   Nội dung là chuỗi → đoạn văn; là mảng [...] → danh sách gạch đầu dòng. */
+const COMBO="";
+const MAJORS=[
+
+// Giáo dục học
+{name:"Giáo dục học",cta:"Đăng ký xét tuyển <br>ngành Giáo dục học",combo:"C00; C03; C04; B03; D01; D09; D14; D15; X02; X17; X70",
+ dn:[["Giáo dục học","140101"],["Giáo dục học (mầm non)","14010201"],["Giáo dục học (tiểu học)","14010202"]],
+ dl:[],
+ blocks:[
+ ["Chuyên môn trong ngành",[
+    "Giáo dục học (mầm non)", 
+    "Giáo dục học (tiểu học)",]],
+ ["",
+    "Ngành Giáo dục học tại Đại học Đông Á hướng đến đào tạo đội ngũ nhà quản lý, nhà nghiên cứu và chuyên viên giáo dục có năng lực tư duy hệ thống, kỹ năng sư phạm và khả năng ứng dụng công nghệ trong quản lý – giảng dạy hiện đại.",
+    "Chương trình học cung cấp nền tảng toàn diện từ lý luận và phương pháp dạy học, nghiên cứu tổ chức và quản trị cơ sở giáo dục, quản lý nhân sự – tài chính – chất lượng – chính sách giáo dục, đến quản lý giáo dục mầm non và tiểu học. Sinh viên còn được trang bị năng lực ứng dụng công nghệ số trong dạy học, đo lường – đánh giá giáo dục, và hiểu biết sâu về tâm lý học giáo dục, chăm sóc trẻ mầm non – tiểu học."],
+ ["image","img-tam-ly-su-pham/nganh-giao-duc-hoc-uda (1).jpg","Hình ảnh ngành Giáo dục học"],
+ ["Cơ hội nghề nghiệp","Sau khi tốt nghiệp, sinh viên có thể làm việc tại các cơ sở giáo dục, phòng/ban quản lý giáo dục, viện nghiên cứu, tổ chức đào tạo, hoặc khởi nghiệp trong lĩnh vực tư vấn và phát triển giáo dục."],
+ ["image","img-tam-ly-su-pham/nganh-giao-duc-hoc-uda (2).jpg","Hình ảnh ngành Quản trị kinh doanh"],
+]},
+
+//  Tâm lý học
+ {name:"Tâm lý học",cta:"Đăng ký xét tuyển <br>ngành Tâm lý học",combo:"C00; C03; C04; B03; D01; D14; D15; X02; X17; X70; X78",
+ dn:[["Tâm lý học","310401"],["Tâm lý học (Định hướng lâm sàng)","3104011"],["Tâm lý học trường học","3104012"],["Tâm lý học tổ chức - nhân sự","3104013"]],
+ dl:[],
+ blocks:[
+ ["Các chuyên môn trong ngành", [
+    "Tâm lý lâm sàng", 
+    "Tâm lý học trường học", 
+    "Tâm lý học tổ chức - nhân sự"]],
+ ["image"img-tam-ly-su-pham/nganh-tam-ly-hoc-uda (1).jpg","Hình ảnh ngành tâm lý học"],
+ ["",
+    "Ngành Tâm lý học mang đến những trải nghiệm thú vị trong việc nghiên cứu về các hiện tượng diễn ra trong thế giới nội tâm của con người như lối suy nghĩ, hành vi, tư tưởng và cảm xúc.",
+    "SV có khả năng tự học suốt đời, nghiên cứu khoa học, khởi nghiệp và quản lý trong lĩnh vực chuyên môn, có năng lực ngoại ngữ, tin học, năng lực hội nhập trong bối cảnh toàn cầu hóa. Chương trình đào tạo ngành Tâm lý học đạt chuẩn kiểm định chất lượng giáo dục của Bộ Giáo dục và đào tạo Việt Nam.",
+ ],
+ ["image","img-tam-ly-su-pham/nganh-tam-ly-hoc-uda (2).jpg","Hình ảnh ngành tâm lý học"],
+ ["Cơ hội nghề nghiệp", [
+    "Tư vấn viên, cán bộ trị liệu trong các trung tâm dịch vụ tư vấn, trị liệu tâm lý.",
+    "Cán bộ nghiên cứu, dự án phát triển cộng đồng.",
+    "Làm việc tại các bệnh viện, tổ chức đoàn thể, chính quyền.",
+    "Chuyên viên tư vấn học đường; giảng dạy kỹ năng mềm, kỹ năng sống; giảng dạy Tâm lý học tại các trường đại học, cao đẳng.",
+    "Khởi nghiệp: thành lập trung tâm tham vấn tâm lý, trung tâm đào tạo kỹ năng."]],
+  ["image","img-tam-ly-su-pham/nganh-tam-ly-hoc-uda (3).jpg","Hình ảnh ngành tâm lý học"],
+]},
+
+//  Quản lý văn hoá
+ {name:"Quản lý văn hoá",cta:"Đăng ký xét tuyển <br> ngành Quản lý văn hoá",combo:"C00; C03; C04; B03; D01; D09; D14; X02; X17; X70; M06",
+ dn:[["Quản lý văn hoá","229042"],["Quản trị sự kiện và giải trí","2290421"],["Marketing truyền thông văn hóa nghệ thuật","2290422"],["Du lịch văn hóa","2290423"]],
+ dl:[],
+ blocks:[
+  ["CƠ HỘI NGHỀ NGHIỆP",[
+    "Làm việc tại các phòng Hành chính nhân sự, phòng Truyền thông và tổ chức sự kiện của công ty trong nhiều loại hình khác nhau như truyền thông, du lịch...",
+    "Thành lập các công ty biểu diễn nghệ thuật, tổ chức sự kiện.",
+    "Làm việc tại các cơ quan có chức năng xây dựng chính sách văn hóa và tổ chức quản lý văn hóa cho công ty.",
+    "Có khả năng khởi nghiệp trong lĩnh vực hoạt động văn hóa.",
+    ]],
+  ["image","img-tam-ly-su-pham/nganh-quan-ly-van-hoa-uda (1).jpg","Hình ảnh ngành quản lý văn hoá"],
+
+]},
+
+// Văn học (Ứng dụng)
+{name:"Văn học (Ứng dụng)",cta:"Đăng ký xét tuyển <br>ngành Văn học (Ứng dụng)",combo:"C00; C03; C04; D01; D14; D15; X02; X70; X71; X74; X78",
+ dn:[["Văn học (Ứng dụng)","220130"]],
+ dl:[],
+ blocks:[
+ ["Chuyên môn trong ngành", [
+    "Lý luận và phương pháp dạy học Ngữ văn.", 
+    "Biên tập nội dung và xuất bản.", 
+    "Truyền thông."
+    ]],
+ ["image","img-tam-ly-su-pham/nganh-van-hoc-ung-dung-uda.jpg","Hình ảnh ngành văn học ứng dụng"],
+ ["",
+    "Theo định hướng ứng dụng và nghề nghiệp, hội nhập quốc tế. Chương trình đào tạo lấy sinh viên làm trung tâm. Sinh viên được trang bị nền tảng tri thức hệ thống, chuyên sâu và liên ngành về văn học, ngôn ngữ. Ngành học giúp người học có năng lực ứng dụng kiến thức văn học trong các lĩnh vực nghiên cứu, giảng dạy, biên tập, phê bình, sản xuất nội dung, truyền thông - những ngành nghề cần thiết cho nhu cầu xã hội hiện nay.",
+    "Sinh viên ra trường có ngay công việc và có thể công tác trong nhiều lĩnh vực. Vì nhu cầu nhân sự của ngành Văn học (ứng dụng) đang gia tăng, đòi hỏi khả năng kết nối, ứng dụng giữa lý luận văn học và thực tiễn sáng tạo nội dung trong các lĩnh vực truyền thông, xuất bản, giáo dục và công nghiệp văn hóa.",
+    ],
+ ["image","img-tam-ly-su-pham/nganh-van-hoc-ung-dung-uda (1).jpg","Hình ảnh ngành văn học ứng dụng"],
+]},
+
+//  Toán ứng dụng
+ {name:"Toán ứng dụng (⭐)",cta:"Đăng ký xét tuyển <br> ngành Toán ứng dụng",combo:"C00; C03; C04; B03; D01; D09; D14; X02; X17; X70; M06",
+ dn:[["Toán ứng dụng (⭐)","460112"]],
+ dl:[],
+ blocks:[
+ ["", "Đây là ngành mở mới năm 2027. Các bạn thí sinh và phụ huynh hãy liên hệ tổ tư vấn để được giải đáp thắc mắc."],
+ ["Chuyên môn trong ngành",[
+    "Toán ứng dụng",
+    ]],
+]},
+];
+
+const LINK="https://ts.uda.edu.vn/dk";
+const slug=i=>"nganh-"+(i+1);
+const rows=a=>"<table>"+a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")+"</table>";
+const block=b=>b[0]==="image"
+  ? `<img class="major-image" src="${b[1]}" alt="${b[2]||""}" loading="lazy" decoding="async">`
+  : (b[0]?`<h3>${b[0]}</h3>`:"")+(Array.isArray(b[1])?"<ul>"+b[1].map(x=>`<li>${x}</li>`).join("")+"</ul>":`<p>${b[1]}</p>`);
+
+document.getElementById("chips").innerHTML=MAJORS.map((m,i)=>`<li><a href="#${slug(i)}">${m.name}</a></li>`).join("");
+document.getElementById("majors").innerHTML=MAJORS.map((m,i)=>`
+<section class="major" id="${slug(i)}"><div class="wrap">
+  <h2>${m.name}</h2>
+  <div class="cols">
+    <div class="main">${m.blocks.map(block).join("")}</div>
+    <aside class="side">
+      <h4>TỔ HỢP XÉT TUYỂN</h4><p class="combo">${m.combo}</p>
+      <h4>Mã xét tuyển tại cơ sở chính Đà Nẵng</h4>${rows(m.dn)}
+      ${m.dl.length?`<h4>Mã xét tuyển tại Phân hiệu Đắk Lắk</h4>${rows(m.dl)}`:""}
+      <a class="btn" href="${LINK}">${m.cta}</a>
+    </aside>
+  </div>
+</div></section>`).join("");
+const majorSelect=document.querySelector('#lead-form select[name="major"]');
+if(majorSelect) majorSelect.insertAdjacentHTML("beforeend",MAJORS.map(m=>`<option value="${m.name}">${m.name}</option>`).join(""));
+</script>
+<script>
+/* ===== KẾT NỐI GOOGLE SHEET =====
+   1) Triển khai file google-apps-script.gs thành Web App (xem hướng dẫn trong file đó).
+   2) Dán URL Web App (kết thúc bằng /exec) vào dòng dưới. */
+const SHEETS_WEB_APP_URL="https://script.google.com/macros/s/AKfycbxosqtxEYDrAZcXebA48314v2MY_suNFKP1n1Y085d302Hh9ffFFMGpOMpIjHjCWYgh/exec";
+const FORM_TAB_KEY="KHOI-NGON-NGU";
+
+const leadForm=document.getElementById("lead-form");
+const statusEl=document.getElementById("lead-form-status");
+const setStatus=(msg,cls="")=>{statusEl.textContent=msg;statusEl.className="lead-form-status "+cls;};
+leadForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  if(!SHEETS_WEB_APP_URL){setStatus("Biểu mẫu chưa được kết nối với Google Sheet. Vui lòng liên hệ tư vấn tuyển sinh.","err");return;}
+  const data=new FormData(leadForm);
+  data.set("tab",FORM_TAB_KEY);
+  if(data.get("website")){leadForm.reset();return;} /* chống bot */
+  for(const [k,v] of data.entries()) if(typeof v==="string") data.set(k,v.trim());
+  const q=new URLSearchParams(location.search);
+  data.set("pageUrl",location.href);
+  ["utm_source","utm_medium","utm_campaign"].forEach(k=>data.set(k,q.get(k)||""));
+  const button=leadForm.querySelector('button[type="submit"]');
+  button.disabled=true;setStatus("Đang gửi thông tin…");
+  try{
+    // Apps Script thường redirect sau khi nhận POST và không cấp CORS header
+    // cho trang tĩnh ở domain khác. Gửi request dạng simple/no-cors; response
+    // opaque nên trình duyệt không thể đọc JSON hay xác nhận kết quả phía sheet.
+    await fetch(SHEETS_WEB_APP_URL,{method:"POST",mode:"no-cors",body:new URLSearchParams(data)});
+    leadForm.reset();setStatus("Đã gửi thông tin đăng ký. Tổ tư vấn sẽ liên hệ với bạn trong thời gian sớm nhất.","ok");
+  }catch(error){console.error("Lỗi gửi form:",error);setStatus("Chưa gửi được thông tin. Vui lòng thử lại hoặc liên hệ hotline tuyển sinh.","err");}
+  finally{button.disabled=false;}
+});
+
+/* Hiệu ứng hiện dần của footer */
+document.documentElement.classList.add("js");
+(function(){
+  var els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){els.forEach(function(e){e.classList.add("in")});return;}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target);}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e);});
+})();
+
+/* Cánh hoa anh đào bay nhẹ */
+(function(){
+  var canvas=document.getElementById("sakura-canvas");
+  var ctx=canvas&&canvas.getContext("2d");
+  if(!ctx||window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var petals=[],width=0,height=0,dpr=1,last=0,raf=0;
+  function resize(){
+    width=window.innerWidth;height=window.innerHeight;dpr=Math.min(window.devicePixelRatio||1,1.5);
+    canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    var count=Math.min(24,Math.max(9,Math.round(width/58)));
+    while(petals.length<count)petals.push({x:Math.random()*width,y:Math.random()*height,size:4+Math.random()*6,speed:.45+Math.random()*.9,drift:.25+Math.random()*.75,angle:Math.random()*Math.PI*2,spin:(Math.random()-.5)*.035,phase:Math.random()*Math.PI*2,alpha:.38+Math.random()*.42});
+    petals.length=count;
+  }
+  function draw(time){
+    raf=0;if(document.hidden)return;
+    var dt=Math.min((time-last)/16.67||1,2);last=time;
+    ctx.clearRect(0,0,width,height);
+    petals.forEach(function(p){
+      p.y+=p.speed*dt;p.x+=(Math.sin(time*.0007+p.phase)*p.drift+.18)*dt;p.angle+=p.spin*dt;
+      if(p.y>height+16){p.y=-16;p.x=Math.random()*width;}
+      if(p.x>width+16)p.x=-16;if(p.x<-16)p.x=width+16;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.globalAlpha=p.alpha;
+      ctx.fillStyle="#f4a8bd";ctx.beginPath();ctx.ellipse(0,0,p.size*.58,p.size,0,0,Math.PI*2);ctx.fill();
+      ctx.restore();
+    });
+    raf=requestAnimationFrame(draw);
+  }
+  function start(){if(!raf){last=performance.now();raf=requestAnimationFrame(draw);}}
+  function stop(){if(raf){cancelAnimationFrame(raf);raf=0;}}
+  resize();start();
+  window.addEventListener("resize",resize,{passive:true});
+  document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else start();});
+})();
+</script>
+</body>
+</html>
