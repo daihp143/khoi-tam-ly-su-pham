@@ -35,12 +35,11 @@ header.top{position:sticky;top:0;z-index:10;background:var(--card);border-bottom
 header.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
 .brand{display:flex;align-items:center;min-width:0;font-weight:700;color:var(--primary)}
 .brand img{display:block;width:auto;height:42px;max-width:240px;object-fit:contain}
-.hero-banner{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.hero-overlay{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,color-mix(in srgb,var(--primary-dark) 92%,transparent) 0%,color-mix(in srgb,var(--primary-dark) 60%,transparent) 50%,color-mix(in srgb,var(--primary-dark) 10%,transparent) 100%)}
+.hero-banner{position:relative;inset:0;width:100%;height:auto;object-fit:cover;z-index:-2}
 .hero-banner[src=""]{display:none}
 .hero-banner[src=""]+.hero-overlay{display:none}
 .major-image{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;border-radius:var(--radius);margin:0 0 24px}
-.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;padding:80px 0 110px;min-height:380px}
+.hero{position:relative;isolation:isolate;overflow:hidden;color:#fff;min-height:380px}
 .hero h1{font-size:clamp(28px,5vw,46px);line-height:1.15;margin:0 0 16px}
 .hero p{max-width:640px;font-size:18px;opacity:.92;margin:0 0 24px; text-align:justify;}
 .intro{padding:56px 0 8px}
@@ -56,7 +55,47 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between;h
 .lead-form .btn:disabled{opacity:.6;cursor:wait}
 .hp{position:absolute;left:-9999px;width:0;height:0;opacity:0}
 @media(max-width:1000px){.lead-form{grid-template-columns:repeat(3,minmax(0,1fr))}.lead-form .btn{grid-column:span 1}}
-@media(max-width:600px){.lead-form{grid-template-columns:1fr 1fr}.lead-form input[type="email"],.lead-form select,.lead-form .btn,.lead-form-status{grid-column:1/-1}}
+@media(max-width:600px){
+  .lead-form{
+    grid-template-columns:1fr 1fr
+  }
+  .lead-form input[name="phone"],
+  .lead-form input[type="email"]{
+    grid-column:auto
+  }
+  .lead-form select,
+  .lead-form .btn,
+  .lead-form-status{
+    grid-column:1/-1
+  }
+  .hero {
+    min-height: 0;
+    height: auto;
+    padding: 0;
+    margin: 0;
+  }
+  /* 2. Ảnh nằm trong luồng bình thường, không absolute nữa */
+  .hero-banner{
+    position: static;
+    display: block;
+    width: 100%;
+    height: auto;
+    z-index: auto;
+    margin: 0 0;
+    padding: 0 0;
+  }
+
+  /* 3. Kéo form lên sát banner, bỏ khoảng trống */
+  .hero-content,
+  .lead-form{
+    position: static;
+    margin: 0 0;
+    transform: none;
+  }
+  .lead-form{
+    margin-top: -20px;   /* đè nhẹ lên mép dưới banner cho liền mạch */
+  }
+}
 .intro h2{font-size:26px;margin:0 0 8px;color:var(--primary)}
 .intro p{color:var(--muted);max-width:1080px; text-align:justify;}
 .chips{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
@@ -128,7 +167,7 @@ aside .btn{display:block;text-align:center;margin-top:6px}
   .cols{grid-template-columns:1fr}
   aside.side{position:static}
   .pair{grid-template-columns:1fr}
-  .hero{padding:48px 0 92px}
+  .hero{padding:0 0 50px}
   .hero-overlay{background:color-mix(in srgb,var(--primary-dark) 82%,transparent)}
   .fixed-cta{display:block;position:fixed;left:12px;right:12px;bottom:12px;z-index:20;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
   body{padding-bottom:70px}
